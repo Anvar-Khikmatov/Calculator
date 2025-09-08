@@ -1,0 +1,39 @@
+.container{
+    display: flex;
+    width: 25vw;
+    height: 72vh;
+    border: 1px solid black;
+    position: absolute;
+    top: 50%;       
+    left: 50%;
+    transform: translate(-50%, -50%);
+    gap: 4%;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.display{
+    position: absolute;
+    top: -15%;
+    justify-content: center;
+    align-items: center;
+    height: 60px;
+    width: 25vw;
+    border : 1px solid black;
+    text-align: center;
+}
+
+.num, .operator, .result, .clear, .dot, .undo{
+    border: 1px solid black;
+    width: 80px;
+    height: 80px;
+    display: flex;  
+    flex: 1 1 1;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    cursor: pointer;
+    user-select: none;
+}
