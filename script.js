@@ -19,123 +19,19 @@ let isDecimal = false;
 
 
 
-numButtons.forEach(button => {
-    button.addEventListener('click', (e) => {
-        const value = button.getAttribute('data-num');
-          
-        if (isResult) {
-            display.textContent = "";
-            num1 = "";
-            num2 = "";
-            sum = 0;
-            isOperator = false;
-            isResult = false;
-            isDecimal = false;
-        }
 
-        if (value !== null) {
-            if (value === '.') {
-                if (isDecimal) return;
-                isDecimal = true;                
-            }
-        }
-
+function formatNumberWithCommas(numStr) {
+    if (!numStr) return "";
     
-        display.textContent = display.textContent.toLocaleString() + value;
-        
+    // Check if it's a decimal number
+    if (numStr.includes('.')) {
+        const parts = numStr.split('.');
+        return Number(parts[0]).toLocaleString() + '.' + parts[1]   ;
+    }
     
-        if (isOperator) {
-            num2 += value;
-        } else {
-            num1 += value;
-        }
-    })
-})
-
-
-opButtons.forEach(button => {
-    button.addEventListener('click', (e) => {
-        const value = button.getAttribute('data-op');
-       
-       isDecimal = false; 
-
-       if (isResult)  isResult = false; 
-       
-        if (isOperator && num2 !== "") {         
-            operate(num1, num2, operator);
-            num1 = String(sum); 
-            num2 = "";
-        } 
-        
-        display.textContent += value;
-        isOperator = true;
-        operator = value;
-    })
-})
-
-
-result.addEventListener('click', () => {
-    operate(num1, num2, operator)
-    isResult = true;
-})
-
-
-clear.addEventListener('click', () => {
-    display.innerHTML = "";
-    num1 = "";
-    num2 = "";
-    sum = 0;
-    isOperator = false;
-    isResult = false;
-    isDecimal = false
-    
-})
-
-
-undo.addEventListener('click', () => {
-    // If result is displayed, clear everything
-    if (isResult) {
-        display.textContent = "";
-        num1 = "";
-        num2 = "";
-        sum = "";
-        operator = "";
-        isOperator = false;
-        isResult = false;
-        isDecimal = false;
-        return;
-    }
-    // Undo num2 if present
-    if (num2 !== "" && operator !== "") {
-        num2 = num2.slice(0, -1);
-        display.textContent = num1 + operator + num2;
-        return;
-    }
-    // Undo operator if present
-    if (operator !== "" && num2 === "") {
-        operator = "";
-        display.textContent = num1;
-        isOperator = false;
-        return;
-    }
-    // Undo num1 if present
-    if (num1 !== "") {
-        num1 = num1.slice(0, -1);
-        display.textContent = num1;
-        return;
-    }
-    // If everything is empty, clear all
-    display.textContent = "";
-    sum = "";
-    isOperator = false;
-    isResult = false;
-    isDecimal = false;
-});
-
-
-
-
-
+    // Format integer numbers
+    return Number(numStr).toLocaleString();
+}
 
 
 function operate(n1, n2, op) {
@@ -160,6 +56,121 @@ function getSum(sumPara) {
     }
     return sumPara;
 }
+
+
+
+numButtons.forEach(button => {
+    button.addEventListener('click', (e) => {
+        const value = button.getAttribute('data-num');
+          
+        if (isResult) {
+            display.textContent = "";
+            num1 = "";
+            num2 = "";
+            sum = 0;
+            isOperator = false;
+            isResult = false;
+            isDecimal = false;
+        }
+
+        if (value !== null) {
+            if (value === '.') {
+                if (isDecimal) return;
+                isDecimal = true;                
+            }
+        }
+    
+        if (isOperator) {
+            num2 += value;
+            display.textContent = formatNumberWithCommas(num1) + operator + formatNumberWithCommas(num2);
+        } else {
+            num1 += value;
+            display.textContent = formatNumberWithCommas(num1);
+        }
+    })
+})
+
+
+opButtons.forEach(button => {
+    button.addEventListener('click', (e) => {
+        const value = button.getAttribute('data-op');
+       
+       isDecimal = false; 
+
+       if (isResult)  isResult = false; 
+       
+        if (isOperator && num2 !== "") {         
+            operate(num1, num2, operator);
+            num1 = String(sum); 
+            num2 = "";
+        } 
+        
+        display.textContent = formatNumberWithCommas(num1) + value;
+        isOperator = true;
+        operator = value;
+    })
+})
+
+
+undo.addEventListener('click', () => {
+    
+    if (isResult) {
+        display.textContent = "";
+        num1 = "";
+        num2 = "";
+        sum = "";
+        operator = "";
+        isOperator = false;
+        isResult = false;
+        isDecimal = false;
+        return;
+    }
+    // Undo num2 if present
+    if (num2 !== "" && operator !== "") {
+        num2 = num2.slice(0, -1);
+        display.textContent = formatNumberWithCommas(num1) + operator + formatNumberWithCommas(num2);
+        return;
+    }
+    // Undo operator if present
+    if (operator !== "" && num2 === "") {
+        operator = "";
+        display.textContent = formatNumberWithCommas(num1);
+        isOperator = false;
+        return;
+    }
+    // Undo num1 if present
+    if (num1 !== "") {
+        num1 = num1.slice(0, -1);
+        display.textContent = formatNumberWithCommas(num1);
+        return;
+    }
+    // If everything is empty, clear all
+    display.textContent = "";
+    sum = "";
+    isOperator = false;
+    isResult = false;
+    isDecimal = false;
+});
+
+
+
+clear.addEventListener('click', () => {
+    display.innerHTML = "";
+    num1 = "";
+    num2 = "";
+    sum = 0;
+    isOperator = false;
+    isResult = false;
+    isDecimal = false
+    
+})
+
+
+result.addEventListener('click', () => {
+    operate(num1, num2, operator)
+    isResult = true;
+})
+
 
 
 
