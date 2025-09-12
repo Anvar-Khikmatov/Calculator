@@ -117,13 +117,14 @@ opButtons.forEach(button => {
 
 
 result.addEventListener('click', () => {
-    if (num1 !== "" || num1 ==="" && num2 === "" && operator === "") {
+    if (num1 !== "" && num2 === "" && operator === "") {
         display.textContent = "0";
+        num1 = "";
         return;
     }
-    operate(num1, num2, operator)
+    operate(num1, num2, operator);
     isResult = true;
-})
+});
 
 
 undo.addEventListener('click', () => {
