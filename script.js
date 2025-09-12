@@ -6,19 +6,24 @@ const result = document.body.querySelector('.result');
 const clear = document.body.querySelector('.clear');   
 const dot = document.body.querySelector('.dot');   
 const undo = document.body.querySelector('.undo');   
-
+const darkModeToggle = document.getElementById('darkModeToggle');
+const darkModeClass = document.querySelector('.darkMode');
+const switchLabel = document.querySelector('.switch');
+const slider = document.querySelector('.slider');
 
 let num1 = "";
 let num2 = "";
 let sum = "";
-let operator;
+let operator = "";
 let isOperator = false;
 let isResult = false;
 let isDecimal = false;
 
 
 
-
+darkModeToggle.addEventListener('change', function() {
+    document.body.classList.toggle('dark');
+});
 
 function formatNumberWithCommas(numStr) {
     if (!numStr) return "";
@@ -40,8 +45,8 @@ function operate(n1, n2, op) {
 
     if (op === "+") sum = n1 + n2;
     if (op === "-") sum = n1 - n2;
-    if (op === "*") sum = n1 * n2;
-    if (op === "/") sum = n2 === 0 ? "Cannot divide by 0" : n1 / n2;
+    if (op === "×") sum = n1 * n2;
+    if (op === "÷") sum = n2 === 0 ? "Cannot divide by 0" : n1 / n2;
 
     getSum(sum);
 }   
@@ -58,13 +63,17 @@ function getSum(sumPara) {
 }
 
 
+// toggle.addEventListener("change", () => {
+//   document.documentElement.classList.toggle("dark", toggle.checked);
+// });
+
 
 numButtons.forEach(button => {
     button.addEventListener('click', (e) => {
         const value = button.getAttribute('data-num');
           
         if (isResult) {
-            display.textContent = "";
+            display.textContent = "0";
             num1 = "";
             num2 = "";
             sum = 0;
@@ -112,10 +121,20 @@ opButtons.forEach(button => {
 })
 
 
+result.addEventListener('click', () => {
+    if (num1 !== "" && num2 === "" && operator === "") {
+        display.textContent = "0";
+        return;
+    }
+    operate(num1, num2, operator)
+    isResult = true;
+})
+
+
 undo.addEventListener('click', () => {
     
     if (isResult) {
-        display.textContent = "";
+        display.textContent = "0";
         num1 = "";
         num2 = "";
         sum = "";
@@ -140,12 +159,16 @@ undo.addEventListener('click', () => {
     }
     // Undo num1 if present
     if (num1 !== "") {
-        num1 = num1.slice(0, -1);
+        num1 = num1.slice(0, -1)
+        if (num1 === "" || num1 === operator) {
+            display.textContent = "0";
+            return;
+    }
         display.textContent = formatNumberWithCommas(num1);
         return;
     }
     // If everything is empty, clear all
-    display.textContent = "";
+    display.textContent = "0";
     sum = "";
     isOperator = false;
     isResult = false;
@@ -155,7 +178,7 @@ undo.addEventListener('click', () => {
 
 
 clear.addEventListener('click', () => {
-    display.innerHTML = "";
+    display.textContent = "0";
     num1 = "";
     num2 = "";
     sum = 0;
@@ -165,11 +188,6 @@ clear.addEventListener('click', () => {
     
 })
 
-
-result.addEventListener('click', () => {
-    operate(num1, num2, operator)
-    isResult = true;
-})
 
 
 
