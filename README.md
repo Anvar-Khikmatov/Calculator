@@ -10,16 +10,16 @@
 
 ### Features
 
--Basic operations (add, subtract, multiply, divide)
--Responsive design
--Dark/light mode toggle
--Keyboard support
--Error handling for division by zero
+-Basic operations (add, subtract, multiply, divide)  
+-Responsive design  
+-Dark/light mode toggle  
+-Keyboard support  
+-Error handling for division by zero  
 
 
 ### Technical Details
 
--Vanilla JavaScript (no dependencies)
--CSS Grid for layout
--Flexbox for alignment
--ES6+ syntax
+-Vanilla JavaScript (no dependencies)  
+-CSS Grid for layout  
+-Flexbox for alignment  
+-ES6+ syntax  
