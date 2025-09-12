@@ -7,9 +7,7 @@ const clear = document.body.querySelector('.clear');
 const dot = document.body.querySelector('.dot');   
 const undo = document.body.querySelector('.undo');   
 const darkModeToggle = document.getElementById('darkModeToggle');
-const darkModeClass = document.querySelector('.darkMode');
-const switchLabel = document.querySelector('.switch');
-const slider = document.querySelector('.slider');
+
 
 let num1 = "";
 let num2 = "";
@@ -20,10 +18,6 @@ let isResult = false;
 let isDecimal = false;
 
 
-
-darkModeToggle.addEventListener('change', function() {
-    document.body.classList.toggle('dark');
-});
 
 function formatNumberWithCommas(numStr) {
     if (!numStr) return "";
@@ -63,9 +57,10 @@ function getSum(sumPara) {
 }
 
 
-// toggle.addEventListener("change", () => {
-//   document.documentElement.classList.toggle("dark", toggle.checked);
-// });
+
+darkModeToggle.addEventListener('change', function() {
+    document.body.classList.toggle('dark');
+});
 
 
 numButtons.forEach(button => {
@@ -122,7 +117,7 @@ opButtons.forEach(button => {
 
 
 result.addEventListener('click', () => {
-    if (num1 !== "" && num2 === "" && operator === "") {
+    if (num1 !== "" || num1 ==="" && num2 === "" && operator === "") {
         display.textContent = "0";
         return;
     }
